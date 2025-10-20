@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diwali Love for You ❤️</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: radial-gradient(circle at top, #ffecd2, #fcb69f);
+    overflow: hidden;
+    height: 100vh;
+    text-align: center;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    color: #ff4b5c;
+    margin-top: 20px;
+    text-shadow: 2px 2px 6px #fff;
+    position: relative;
+    z-index: 2;
+  }
+
+  .sticker {
+    width: 80px;
+    cursor: pointer;
+    position: absolute;
+    transition: transform 0.3s;
+    z-index: 2;
+  }
+
+  .sticker:hover {
+    transform: scale(1.2) rotate(-10deg);
+  }
+
+  .message {
+    position: absolute;
+    bottom: 20px;
+    font-size: 1.2rem;
+    color: #fff;
+    background: rgba(255,75,92,0.8);
+    padding: 10px 20px;
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 0.5s;
+    z-index: 2;
+  }
+
+  .firework {
+    position: absolute;
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    background: gold;
+    opacity: 0;
+    pointer-events: none;
+    animation: explode 0.8s forwards;
+    z-index: 1;
+  }
+
+  @keyframes explode {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(4); opacity: 0; }
+  }
+
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    clip-path: polygon(50% 0%, 61% 13%, 75% 25%, 88% 40%, 100% 50%, 88% 60%, 75% 75%, 61% 87%, 50% 100%, 39% 87%, 25% 75%, 12% 60%, 0% 50%, 12% 40%, 25% 25%, 39% 13%);
+    animation: floatUp 6s linear infinite;
+    z-index: 1;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-400px) scale(0.5); opacity: 0; }
+  }
+
+  .diya {
+    position: absolute;
+    width: 40px;
+    animation: twinkle 2s infinite alternate;
+    z-index: 0;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.5; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.1); }
+  }
+
+</style>
+</head>
+<body>
+
+<h1>Even miles apart, you light up my life this Diwali ❤️</h1>
+
+<div id="message" class="message">Hello!</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" src="Indila_LoveStory_Instrumental.mp3" autoplay loop></audio>
+
+<script>
+// Personal messages
+const messages = [
+  "Miss you so much!",
+  "Can’t wait to hug you!",
+  "You are my light ❤️",
+  "You make my heart shine!",
+  "Thinking of you always!"
+];
+
+// Stickers setup
+const stickerCount = 6;
+const stickers = [];
+
+for(let i=0; i<stickerCount; i++){
+  const sticker = document.createElement('img');
+  sticker.src = "dudu.png"; // relative path
+  sticker.classList.add('sticker');
+  sticker.style.left = Math.random() * (window.innerWidth - 80) + 'px';
+  sticker.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+  sticker.dataset.clicks = 0; // click counter
+  sticker.onclick = () => {
+    const msg = document.getElementById('message');
+    msg.innerText = messages[Math.floor(Math.random()*messages.length)];
+    msg.style.opacity = 1;
+    createFirework(event.clientX, event.clientY);
+    setTimeout(() => { msg.style.opacity = 0; }, 3000);
+
+    // Move slightly if clicks < 3
+    let clicks = parseInt(sticker.dataset.clicks);
+    if(clicks < 3){
+      const xMove = (Math.random() - 0.5) * 100;
+      const yMove = (Math.random() - 0.5) * 100;
+      sticker.style.transition = 'all 0.5s ease';
+      sticker.style.left = (sticker.offsetLeft + xMove) + 'px';
+      sticker.style.top = (sticker.offsetTop + yMove) + 'px';
+      sticker.dataset.clicks = clicks + 1;
+    }
+  };
+  document.body.appendChild(sticker);
+  stickers.push(sticker);
+}
+
+// Fireworks
+function createFirework(x, y) {
+  for(let i=0; i<8; i++){
+    const firework = document.createElement('div');
+    firework.classList.add('firework');
+    firework.style.left = (x - 5 + Math.random()*30-15) + 'px';
+    firework.style.top = (y - 5 + Math.random()*30-15) + 'px';
+    document.body.appendChild(firework);
+    setTimeout(() => { document.body.removeChild(firework); }, 800);
+  }
+}
+
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => { document.body.removeChild(heart); }, 6000);
+}, 800);
+
+// Twinkling diyas
+const diyaCount = 12;
+for(let i=0; i<diyaCount; i++){
+  const diya = document.createElement('img');
+  diya.src = "diya.png"; // relative path
+  diya.classList.add('diya');
+  diya.style.left = Math.random() * (window.innerWidth - 40) + 'px';
+  diya.style.top = Math.random() * (window.innerHeight - 40) + 'px';
+  document.body.appendChild(diya);
+}
+</script>
+
+</body>
+</html>
